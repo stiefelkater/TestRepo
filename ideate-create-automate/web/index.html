@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideate, Create, Automate</title>
+<meta name="claude:search" content="A short spoof music video in which four computer programmers hold up hand-lettered cards of rhyming words, flipping them in time to a hypnotic late-80s style rock track with a chanted vocal. The cards move from workplace chaos words to three anchors, Ideate, Create and Automate, about what AI can do. Press play to watch, pause, restart or jump between sections, and read the full card sheet below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Permanent+Marker&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0c10;--ink:#efeae2;--mut:#a9a2b3;--acc:#e8344a;--panel:#1a161e;--line:#2c2632}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font:800 clamp(32px,5vw,50px)/1.05 "Inter Tight",sans-serif;margin:8px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px;max-width:68ch}
+h2{font:800 26px/1.15 "Inter Tight",sans-serif;margin:40px 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* stage */
+.stage{position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border-radius:10px;background:#110e13;box-shadow:0 20px 60px #000a}
+.cam{position:absolute;inset:0;transform-origin:50% 100%;transition:transform .55s ease}
+.sway{position:absolute;inset:-2%;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(.4%,-.3%) rotate(.25deg)}65%{transform:translate(-.5%,.2%) rotate(-.2deg)}}
+.wall{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 25%,#2b2331,#0b090d 75%)}
+.stage{--glow:#3a5a8a}
+.stage[data-sec=chaos]{--glow:#d23c3c}.stage[data-sec=ideate]{--glow:#3d7fe0}.stage[data-sec=create]{--glow:#a45ed8}
+.stage[data-sec=automate]{--glow:#2fb36e}.stage[data-sec=finale]{--glow:#e39a3b}.stage[data-sec=outro]{--glow:#3d7fe0}
+.mons{position:absolute;left:5%;right:5%;top:10%;height:30%;display:flex;gap:2.2%}
+.mon{flex:1;position:relative;border:.45cqw solid #1c1a1f;border-radius:.6cqw;background:var(--glow);opacity:.5;box-shadow:0 0 5cqw var(--glow);transition:background .6s,box-shadow .6s;overflow:hidden}
+.mon::after{content:"";position:absolute;inset:14% 12%;background:repeating-linear-gradient(#fff8 0 .35cqw,transparent .35cqw 1.15cqw);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);opacity:.55}
+.mon:nth-child(2n)::after{inset:14% 30% 14% 12%}
+.stage[data-sec=chaos] .mon{animation:flick 1.1s steps(2) infinite}
+.stage[data-sec=chaos] .mon:nth-child(2n){animation-delay:-.4s}
+@keyframes flick{0%{opacity:.6}50%{opacity:.25}}
+.desk{position:absolute;left:0;right:0;top:42%;height:2.6%;background:#1e1922;box-shadow:0 1cqw 2cqw #0008}
+.row{position:absolute;left:2%;right:2%;bottom:3%;display:flex;justify-content:space-between;align-items:flex-end}
+.p{position:relative;width:24%;aspect-ratio:200/260;filter:brightness(.4) saturate(.7);transition:filter .18s}
+.p.on{filter:brightness(1.07) saturate(1)}
+.p.on::before{content:"";position:absolute;left:-25%;right:-25%;top:-20%;bottom:0;background:radial-gradient(ellipse 50% 60% at 50% 45%,#fff2,transparent 70%)}
+.p svg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:7%;right:7%;top:63%;bottom:6%;display:grid;place-items:center;text-align:center;background:#f6f2e8;color:#151515;border-radius:.35cqw;padding:0 .5cqw;font:2.6cqw/1.02 "Permanent Marker",cursive;transform:rotate(var(--r,0deg));box-shadow:0 .5cqw 1.4cqw #0009;z-index:1}
+.card.acc{color:var(--acc);font-size:3cqw}
+.card::before,.card::after{content:"";position:absolute;bottom:-.9cqw;width:2.7cqw;height:2.7cqw;border-radius:50%;background:var(--skin)}
+.card::before{left:-.9cqw}.card::after{right:-.9cqw}
+.card.pop{animation:pop .2s ease-out}
+@keyframes pop{from{transform:rotate(var(--r,0deg)) translateY(-7%) scale(1.05)}}
+.card.fall{z-index:2;animation:fall .75s ease-in forwards}
+.card.fall::before,.card.fall::after{display:none}
+@keyframes fall{to{transform:translate(18%,150%) rotate(24deg);opacity:0}}
+.toast{position:absolute;z-index:3;background:#fff;color:#141414;font:600 1.35cqw/1.2 "Inter Tight",sans-serif;padding:.7cqw 1.1cqw;border-radius:.7cqw;box-shadow:0 .6cqw 1.6cqw #0009;white-space:nowrap;animation:toast 1.9s ease forwards}
+.toast.good{background:#d9f7e4}
+@keyframes toast{0%{opacity:0;transform:translateY(30%) scale(.9)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-30%)}}
+.cap{position:absolute;left:2.5%;top:2.6%;z-index:4;font:500 1.5cqw/1.3 "JetBrains Mono",monospace;color:#d6ffe1;background:#000b;padding:.45cqw .9cqw;border-radius:.3cqw;max-width:72%}
+.sec{position:absolute;right:2.5%;top:2.4%;z-index:4;font:1.9cqw "Permanent Marker",cursive;color:#fff;text-shadow:0 0 1cqw #000}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,transparent 52%,#000d 100%),repeating-linear-gradient(#0000 0 2px,#0000001f 2px 3px)}
+canvas.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:.16;mix-blend-mode:overlay}
+.ov{position:absolute;inset:0;z-index:6;display:grid;place-items:center;align-content:center;gap:1.2cqw;text-align:center;background:#000b;padding:4cqw}
+.ov[hidden]{display:none}
+.big{background:var(--acc);color:#fff;border:0;border-radius:99px;font:3cqw "Permanent Marker",cursive;padding:1.3cqw 3.4cqw;min-height:44px;box-shadow:0 1cqw 3cqw #e8344a55}
+.ov p{margin:0;color:#ddd;font-size:max(13px,1.5cqw);max-width:60ch}
+.end h3{margin:0;font:5cqw/1.05 "Permanent Marker",cursive;color:#fff}
+.end h3 span{color:var(--acc)}
+
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.ctl button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.ctl button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.dl{color:var(--mut);min-height:44px;display:flex;align-items:center}
+.ctl label{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mut)}
+.ctl input{width:20px;height:20px;accent-color:var(--acc)}
+#tm{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut)}
+.prog{position:relative;display:flex;gap:3px;margin-top:10px;border-radius:6px;overflow:hidden}
+.prog button{position:relative;flex-grow:var(--g);flex-basis:0;min-height:44px;border:0;background:var(--panel);font-size:13px;color:var(--mut);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog button.cur{color:#fff;background:#2a2230}
+.fill{position:absolute;left:0;bottom:0;height:4px;background:var(--acc);width:0;pointer-events:none}
+
+/* card sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.blk h3{margin:0 0 4px;font:800 18px/1.2 "Inter Tight",sans-serif}
+.blk p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#f6f2e8;color:#151515;font:15px/1 "Permanent Marker",cursive;padding:7px 9px;border-radius:3px}
+.chip.a{color:var(--acc)}
+.notes{max-width:70ch;color:var(--mut);padding-left:20px}
+.notes li{margin-bottom:8px}
+.notes b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.sway,.stage[data-sec=chaos] .mon,.card.pop,.toast{animation:none}.card.fall{display:none}.cam{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Ideate, Create, Automate</h1>
+<p class="sub">A one-minute card-flip rock video spoof. Four programmers, one hypnotic groove, and a stack of rhyming cards about what AI can do when the world gets overly complicated.</p>
+
+<div class="stage" id="stage" data-sec="intro">
+  <div class="cam" id="cam"><div class="sway">
+    <div class="wall"></div>
+    <div class="mons"><div class="mon"></div><div class="mon"></div><div class="mon"></div><div class="mon"></div><div class="mon"></div><div class="mon"></div></div>
+    <div class="desk"></div>
+    <div class="row" id="row"></div>
+  </div></div>
+  <div id="toasts"></div>
+  <div class="cap" id="cap">&gt; world.status: overly complicated</div>
+  <div class="sec" id="sec">Ideate. Create. Automate.</div>
+  <canvas class="grain" id="grain" width="160" height="90"></canvas>
+  <div class="fx"></div>
+  <div class="ov" id="start">
+    <button class="big" id="bigplay">Play the video</button>
+    <p>Sound on. About 70 seconds.</p>
+  </div>
+  <div class="ov end" id="end" hidden>
+    <h3>Ideate. Create. <span>Automate.</span></h3>
+    <p>Less chaos. More done.</p>
+    <button class="big" id="replay">Play it again</button>
+  </div>
+</div>
+
+<div class="ctl">
+  <button class="pri" id="pp">Play</button>
+  <button id="rs">Restart</button>
+  <a class="dl" href="../audio/song.mp3" target="_blank" rel="noopener">Open the MP3</a>
+  <span id="tm">0:00 / 1:10</span>
+</div>
+<audio id="song" src="../audio/song.mp3" preload="auto"></audio>
+<div class="prog" id="prog"><div class="fill" id="fill"></div></div>
+
+<h2>The card sheet</h2>
+<div class="sheet" id="sheet"></div>
+
+<h2>Production notes</h2>
+<ul class="notes">
+  <li><b>Music.</b> An original track made with ElevenLabs Music: late-80s hypnotic new wave rock in E minor at about 108 BPM, with a monotone chanted vocal, drum machine, droning bass, scratchy guitar and a sax-flavored finish. The prompt described a sound and era, not any existing song.</li>
+  <li><b>Sync.</b> Each card is cued to the moment its word is sung, using word timestamps from a transcription of the finished track.</li>
+  <li><b>Homage.</b> The card-flip format nods to a famous 1987 video (itself a nod to a 1965 one). This is an unofficial spoof with no connection to the band.</li>
+</ul>
+</main>
+
+<script>
+{
+/* cue times (seconds) come from a word-level transcription of the track */
+const SECS=[
+ {id:'intro',name:'Intro',t:0,cap:'> world.status: overly complicated',note:'Monday morning. Nothing is simple.',
+  cues:[[2.2,'Monday'],[4.4,'9:58 am'],[6.6,'Running'],[8.8,'Late']]},
+ {id:'chaos',name:'The chaos',t:11,cap:'> 214 unread · 9 policy tabs · 3 meetings about the meeting',note:'Everything that makes work feel heavier than it should.',
+  cues:[[11.1,'Complicate'],[12.24,'Escalate'],[13.36,'Inundate'],[14.38,'Frustrate'],[15.58,'Agitate'],[16.5,'Exasperate'],[17.64,'Debate'],[18.18,'Debate'],[18.74,'Debate'],[19.96,'Hesitate'],[21.1,'Too late']],
+  toasts:['Meeting moved (again)','Re: Re: Fwd: URGENT','Policy_v7_FINAL(2).pdf','214 unread','Build failed','Expense report overdue','New required field','Quick call?','Who owns this?','Reply all…','Calendar conflict']},
+ {id:'ideate',name:'Ideate',t:23.3,cap:'> ai --ideate   turn a messy brainstorm into options worth testing',note:'AI as a thinking partner: more options, sharper questions, faster tests.',
+  cues:[[23.42,'*Ideate'],[24.42,'Contemplate'],[25.52,'Speculate'],[26.64,'Formulate'],[27.86,'Iterate'],[28.74,'Collaborate'],[30.02,'Validate'],[31.22,'*Ideate']],
+  toasts:['14 ideas · 3 worth testing','Assumptions flagged','Risks listed']},
+ {id:'create',name:'Create',t:34.3,cap:'> ai --create   first drafts, code, decks and models in minutes',note:'From blank page to working draft while the coffee is still hot.',
+  cues:[[34.42,'*Create'],[35.52,'Generate'],[36.7,'Illustrate'],[37.74,'Translate'],[38.86,'Calculate'],[39.76,'Accelerate'],[41.18,'Elevate'],[42.24,'*Create']],
+  toasts:['Draft ready','Deck: 12 slides','PR opened','Model built']},
+ {id:'automate',name:'Automate',t:45.5,cap:'> ai --automate   hand the repetitive work to an agent, keep the judgment',note:'Agents take the busywork. People keep the decisions.',
+  cues:[[45.6,'*Automate'],[46.66,'Orchestrate'],[47.82,'Integrate'],[48.9,'Delegate'],[49.88,'Eliminate'],[51.12,'Liberate'],[52.2,'Concentrate'],[53.36,'*Automate']],
+  toasts:['✓ Report sent','✓ Tickets triaged','✓ Invoices matched','✓ Tests passing'],good:1},
+ {id:'finale',name:'Finale',t:55.5,cap:'> chaos.level: manageable',note:'The payoff.',
+  cues:[[55.68,'*Ideate'],[56.68,'*Create'],[57.8,'*Automate'],[58.86,'Celebrate'],[60.02,'Feeling great'],[61.1,'Clean slate'],[62.28,'Up to date'],[63.36,'G’day, mate']]},
+ {id:'outro',name:'Outro',t:64.6,cap:'> your turn',note:'Cards down. Your move.',
+  cues:[[64.9,'*Your move'],[65.9,'*Ideate?'],[66.8,'*Create?'],[67.7,'*Automate?'],[68.6,'#']]}
+];
+const LEAD=.06,ORDER=[1,3,0,2];let k=0;
+const CUES=[];SECS.forEach((s,si)=>s.cues.forEach(([t,w])=>{const all=w[0]==='*',end=w==='#',txt=all?w.slice(1):w;CUES.push({t:t-LEAD,si,w:txt,all,end,who:(all||end)?-1:ORDER[k++%4]})}));
+
+/* programmers */
+const face=`<circle cx="88" cy="98" r="3.4" fill="#151515"/><circle cx="112" cy="98" r="3.4" fill="#151515"/><path d="M92 118q8 5 16 0" stroke="#5a2f22" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+const specs=`<g fill="none" stroke="#111" stroke-width="3"><rect x="75" y="89" width="21" height="16" rx="5"/><rect x="104" y="89" width="21" height="16" rx="5"/><path d="M96 96h8"/></g>`;
+const PPL=[
+ {skin:'#e8bf9a',top:'#5d4b8c',back:'',front:`<path d="M62 88C60 48 84 35 100 35s40 13 38 53Z" fill="#c9433d"/><rect x="59" y="77" width="82" height="14" rx="6" fill="#a3302b"/>`,
+  extra:`<path d="M60 150q40 28 80 0" stroke="#222" stroke-width="7" fill="none"/><circle cx="58" cy="148" r="10" fill="#2c2c2c"/><circle cx="142" cy="148" r="10" fill="#2c2c2c"/>`},
+ {skin:'#c68a5e',top:'#8a2f2f',back:'',front:`<path d="M64 90C60 50 88 43 100 43c24 0 42 12 36 49-4-20-20-28-36-26-16 0-30 8-36 24Z" fill="#241811"/>`,
+  extra:specs+`<path d="M66 104c2 40 66 40 68 0-6 22-62 22-68 0Z" fill="#241811"/><path d="M84 160l16 12 16-12" stroke="#5c1f1f" stroke-width="5" fill="none"/>`},
+ {skin:'#f0cfb4',top:'#1f1f24',back:`<path d="M57 96C51 48 84 40 100 40c18 0 50 8 42 60l9 72H49Z" fill="#6b3b1f"/>`,front:`<path d="M64 90C62 54 86 46 100 46c18 0 40 10 36 44-14-20-40-24-56-16-8 4-14 10-16 16Z" fill="#6b3b1f"/>`,
+  extra:`<g fill="none" stroke="#111" stroke-width="3"><circle cx="87" cy="98" r="10"/><circle cx="113" cy="98" r="10"/><path d="M97 97h6"/></g>`},
+ {skin:'#7a4e33',top:'#3f6150',back:'',front:[[70,78,14],[84,63,15],[100,57,16],[116,63,15],[130,78,14],[65,94,9],[135,94,9]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#1a1210"/>`).join(''),
+  extra:`<path d="M63 98C63 42 137 42 137 98" stroke="#202020" stroke-width="6" fill="none"/><rect x="57" y="88" width="13" height="22" rx="4" fill="#202020"/><rect x="130" y="88" width="13" height="22" rx="4" fill="#202020"/><path d="M64 108q4 22 27 19" stroke="#202020" stroke-width="3" fill="none"/><circle cx="92" cy="127" r="3.5" fill="#202020"/><path d="M86 150l14 20 14-20" stroke="#e8c34a" stroke-width="4" fill="none"/>`}
+];
+const TILT=[-3,2,-1.5,3];
+const row=document.getElementById('row');
+row.innerHTML=PPL.map((p,i)=>`<div class="p on" style="--skin:${p.skin};--r:${TILT[i]}deg"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${p.back}
+<path d="M20 262C22 182 52 150 100 148c48 2 78 34 80 114Z" fill="${p.top}"/><path d="M70 152q30 18 60 0" stroke="#0004" stroke-width="10" fill="none"/>
+<rect x="88" y="122" width="24" height="30" fill="${p.skin}"/><circle cx="65" cy="99" r="7" fill="${p.skin}"/><circle cx="135" cy="99" r="7" fill="${p.skin}"/>
+<ellipse cx="100" cy="96" rx="35" ry="40" fill="${p.skin}"/>${face}${p.front}${p.extra}</svg><div class="card"></div></div>`).join('');
+const P=[...row.children],CARDS=P.map(p=>p.querySelector('.card'));
+
+const $=id=>document.getElementById(id);
+const stage=$('stage'),cam=$('cam'),cap=$('cap'),secEl=$('sec'),toastBox=$('toasts'),fill=$('fill'),tm=$('tm'),pp=$('pp'),song=$('song');
+
+function setCard(i,w,acc){
+ const c=CARDS[i];
+ if(c.textContent){const f=c.cloneNode(true);f.classList.add('fall');f.classList.remove('pop');c.parentNode.appendChild(f);setTimeout(()=>f.remove(),800)}
+ c.textContent=w;c.classList.toggle('acc',!!acc);c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+}
+function lit(who){P.forEach((p,i)=>p.classList.toggle('on',who==='all'||who===i));
+ cam.style.transform=who==='all'||who<0?'none':`scale(1.07) translateX(${(1.5-who)*3.2}%)`}
+let capTimer;
+function typeCap(t){clearInterval(capTimer);let n=0;capTimer=setInterval(()=>{cap.textContent=t.slice(0,++n)+(n<t.length?'▌':'');if(n>=t.length)clearInterval(capTimer)},20)}
+function toast(t,good){const d=document.createElement('div');d.className='toast'+(good?' good':'');d.textContent=t;
+ d.style.left=(4+Math.random()*68)+'%';d.style.top=(9+Math.random()*24)+'%';toastBox.appendChild(d);setTimeout(()=>d.remove(),2000)}
+
+/* poster */
+['Ideate','Create','Automate','Celebrate'].forEach((w,i)=>setCard(i,w,i<3));
+
+/* progress + sheet */
+const DUR=70;
+const prog=$('prog');
+prog.insertAdjacentHTML('afterbegin',SECS.map((s,i)=>`<button data-s="${i}" style="--g:${((SECS[i+1]?SECS[i+1].t:DUR)-s.t).toFixed(1)}">${s.name}</button>`).join(''));
+const SEGS=[...prog.querySelectorAll('button')];
+prog.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(SECS[b.dataset.s].t)});
+$('sheet').innerHTML=SECS.map(s=>`<div class="blk"><h3>${s.name}</h3><p>${s.note}</p><div class="chips">${s.cues.filter(c=>c[1]!=='#').map(c=>`<span class="chip${c[1][0]==='*'?' a':''}">${c[1].replace('*','')}</span>`).join('')}</div></div>`).join('');
+
+/* playback driven by the audio clock */
+let cur=-1,lastSec=-1;
+function secAt(t){let i=0;SECS.forEach((s,j)=>{if(t>=s.t)i=j});return i}
+function enterSec(si){if(si===lastSec)return;lastSec=si;const S=SECS[si];stage.dataset.sec=S.id;secEl.textContent=S.name;typeCap(S.cap);SEGS.forEach((b,j)=>b.classList.toggle('cur',j===si))}
+function show(i){
+ const c=CUES[i],S=SECS[c.si];enterSec(c.si);
+ if(c.end){CARDS.forEach((x,j)=>{if(x.textContent)setCard(j,'',0)});lit('all');setTimeout(()=>{if(cur===i)$('end').hidden=false},700);return}
+ $('end').hidden=true;
+ if(c.all){CARDS.forEach((x,j)=>setCard(j,c.w,1));lit('all')}
+ else{setCard(c.who,c.w,0);lit(c.who);if(S.toasts)toast(S.toasts[CUES.slice(0,i).filter(x=>x.si===c.si).length%S.toasts.length],S.good)}
+}
+function reset(){CARDS.forEach(c=>{c.textContent='';c.classList.remove('acc')});toastBox.innerHTML='';$('end').hidden=true;cur=-1;lastSec=-1}
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function frame(){
+ const t=song.currentTime;
+ let i=-1;for(let j=0;j<CUES.length&&CUES[j].t<=t;j++)i=j;
+ if(i>cur){for(let j=Math.max(cur+1,i-3);j<=i;j++)show(j);cur=i}
+ if(!song.paused||t>0){if(cur<0)enterSec(secAt(t));fill.style.width=Math.min(100,t/DUR*100)+'%';tm.textContent=fmt(t)+' / '+fmt(DUR)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+let begun=false;
+async function play(){if(!begun){reset();begun=true}try{await song.play()}catch(e){tm.textContent='Tap Play again to allow sound';return}$('start').hidden=true}
+function seek(t){reset();begun=true;song.currentTime=t;enterSec(secAt(t));play()}
+song.addEventListener('play',()=>pp.textContent='Pause');
+song.addEventListener('pause',()=>pp.textContent='Play');
+song.addEventListener('ended',()=>{pp.textContent='Play again';$('end').hidden=false;begun=false});
+pp.addEventListener('click',()=>{if(song.ended){seek(0)}else if(song.paused)play();else song.pause()});
+$('bigplay').addEventListener('click',play);
+$('replay').addEventListener('click',()=>seek(0));
+$('rs').addEventListener('click',()=>seek(0));
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();song.paused?play():song.pause()}});
+
+/* film grain */
+const g=$('grain'),gx=g.getContext('2d'),img=gx.createImageData(160,90);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function grain(){const d=img.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(img,0,0)}
+grain();if(!still)setInterval(grain,80);
+}
+</script>
+
+</body>
+</html>
