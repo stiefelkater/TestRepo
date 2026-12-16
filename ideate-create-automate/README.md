@@ -8,7 +8,7 @@ A 72-second spoof of the card-flipping music video format: four programmers hold
 |---|---|
 | `audio/song.mp3` | The chosen ElevenLabs Music v2.5 take ("Take B"), 70 s, ~108 BPM, E minor |
 | `images/group.png` | Group shot of all four programmers with blank cards (Nano Banana Pro) |
-| `images/p1.png`, `images/p2.png` | Close-ups of person 1 (beanie) and person 2 (beard), made from the group shot |
+| `images/p1.png` to `images/p4.png` | Close-ups of each programmer, made from the group shot |
 | `render.py` | Builds the photo-based MP4: cuts, card lettering, captions, pop-ups, grain, end title |
 | `fonts/` | Permanent Marker (Apache 2.0), Inter Tight and JetBrains Mono (SIL OFL 1.1) |
 | `web/index.html` | The animated web version (cartoon programmers), synced to the same track |
@@ -20,15 +20,13 @@ Rendered MP4s are not committed; `render.py` writes to `out/`.
 
 Each card's time comes from a word-level transcription (ElevenLabs Scribe) of `audio/song.mp3`. The cue list is in `render.py` (`SECS`) and in `web/index.html`. The track drops the closing "Wait..." line, so it has no card.
 
-## Still to do: close-ups of persons 3 and 4
+## Close-ups and re-rendering
 
-The ElevenLabs free plan hit its daily image limit on 2026-12-15, so persons 3 (auburn hair, round glasses) and 4 (headset, green hoodie) are zoomed crops of the group shot. To replace them:
+All four close-ups (`images/p1.png` to `images/p4.png`) were made with `gemini-3-pro-image`, 16:9, with the group shot as the reference: p1 and p2 on 2026-12-15, p3 and p4 on 2026-12-16 (the free plan's daily image limit stopped the first attempt). `render.py` finds the blank card in p3 and p4 automatically; if either file is missing it falls back to a zoom into the group shot.
 
-1. In ElevenLabs, open the image flow `5N4EZWYuhOWFGu3x1epH`. The group shot is node `vY2IioQpHrNR5MF9truu` (generation `yC0R9ItR8qoECV947wb4`).
-2. Generate each close-up with `gemini-3-pro-image`, aspect ratio 16:9, with the group shot connected as the reference, using the prompts below.
-3. Save them as `images/p3.png` and `images/p4.png`. `render.py` picks them up automatically and finds the blank card in each.
-4. Run `python3 render.py` (needs Python 3 with Pillow, numpy and scipy, plus ffmpeg). Pass times in seconds, e.g. `python3 render.py 14.6 61.5`, to write preview frames instead of the full video.
-5. Re-encode for upload: two-pass H.264 at 5 Mbps keeps it near 47 MB. The film grain makes a quality-based encode very large (about 390 MB at CRF 18).
+To rebuild: run `python3 render.py` (needs Python 3 with Pillow, numpy and scipy, plus ffmpeg). Pass times in seconds, e.g. `python3 render.py 14.6 61.5`, to write preview frames instead of the full video. Then re-encode for upload: two-pass H.264 at 5 Mbps keeps it near 47 MB. The film grain makes a quality-based encode very large (about 390 MB at CRF 18).
+
+Prompts used for persons 3 and 4, in case they need regenerating (group shot: image flow `5N4EZWYuhOWFGu3x1epH`, node `vY2IioQpHrNR5MF9truu`):
 
 **Person 3 prompt**
 
@@ -43,6 +41,6 @@ The ElevenLabs free plan hit its daily image limit on 2026-12-15, so persons 3 (
 - Music flow `F0jEfipLxxx7cx07dtq5`; chosen take is generation `sFGeJJ43qfFkRHa6XPwq`.
 - Image flow `5N4EZWYuhOWFGu3x1epH`.
 
-## Spend to date (2026-12-15)
+## Spend to date (2026-12-16)
 
-About $1.10 in ElevenLabs credits: four music takes ($0.42), two transcriptions ($0.19), three images ($0.49).
+About $1.47 in ElevenLabs credits: four music takes ($0.42), two transcriptions ($0.19), five images ($0.85).

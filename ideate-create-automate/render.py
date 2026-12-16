@@ -193,7 +193,7 @@ def frame(t):
         z = 1.02 + 0.05 * (1 - (1 - p) ** 2)
     bw, bh = base.size
     cw = min(bw, bh * 16 / 9) / z; ch = cw * 9 / 16
-    cx = bw / 2; cy = min(bh - ch / 2, max(ch / 2, bh / 2 + (bh * 0.02 if shot != 'G' else 0)))
+    cx = bw / 2; cy = min(bh - ch / 2, max(ch / 2, bh / 2))
     box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
     im = base.resize((W, H), Image.BICUBIC, box=box)
     # cut flash on new card
